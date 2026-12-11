@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "creative-animation",
   "version": "1.8.0",
-  "description": "Creative animation skills that turn a one-line idea into a finished vertical video (1080x1920, 60fps) built in code with Remotion: 3D-cartoon science explainers, split-screen versus counters, true-to-scale size comparisons, self-building isometric rooms, glowing flight-route globes, and bar chart races from real data",
+  "description": "Creative animation skills that turn a one-line idea into a finished vertical video (1080x1920, 60fps) built in code with Remotion: 3D-cartoon science explainers, split-screen versus counters, true-to-scale size comparisons, self-building isometric rooms, glowing flight-route globes, and bar chart races from real data, plus paired image/motion prompts for AI video models in nine animation styles and a numbered-list montage that edits finished clips into a reel",
   "author": {
     "name": "Wondel.ai",
     "url": "https://wondel.ai"
@@ -24,6 +24,10 @@
     "isometric",
     "globe",
     "data-visualization",
-    "size-comparison"
+    "size-comparison",
+    "ai-video",
+    "prompt-engineering",
+    "veo",
+    "montage"
   ]
 }

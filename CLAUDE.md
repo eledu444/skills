@@ -2,7 +2,7 @@
 
 ## Repository Purpose
 
-This is a collection of 72 agent skills for Claude, Claude Code, Claude Cowork, Codex, Cursor, OpenClaw, Hermes Agent and other agentskills.io-compatible agents. Skills provide specialized domain knowledge and frameworks for specific use cases (UX design, marketing, product strategy, sales, operations, positioning, virality, code quality, systems architecture, etc.). Fourteen of them are **metaskills** — guided journeys that orchestrate the other skills step by step toward a goal.
+This is a collection of 74 agent skills for Claude, Claude Code, Claude Cowork, Codex, Cursor, OpenClaw, Hermes Agent and other agentskills.io-compatible agents. Skills provide specialized domain knowledge and frameworks for specific use cases (UX design, marketing, product strategy, sales, operations, positioning, virality, code quality, systems architecture, etc.). Fourteen of them are **metaskills** — guided journeys that orchestrate the other skills step by step toward a goal.
 
 ## Repository Structure
 
@@ -61,7 +61,7 @@ See [references/file.md](references/file.md) when <situation> — <what it adds>
 
 Skills adapted from a non-book source (a public style guide or standard, e.g. `technical-documentation`) replace `## About the Author` with `## About the Source` — the same 2-3 sentences plus the source's license and an attribution line; everything else in the template is unchanged.
 
-The six `reel-*` creative animation skills (collection `creative-animation`) follow the same template with `## About the Source`; each ships a shared `references/remotion-pipeline.md` (identical copy in every reel skill — edit all six together) plus one skill-specific reference.
+The eight `reel-*` creative animation skills (collection `creative-animation`) follow the same template with `## About the Source`. The seven Remotion ones ship a shared `references/remotion-pipeline.md` (identical copy in each — edit them together) plus one skill-specific reference; `reel-style-prompts` writes prompts for external AI video models and has only its own reference.
 
 ### Metaskill Format (the 14 guided journeys)
 

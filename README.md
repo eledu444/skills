@@ -1,6 +1,6 @@
 # Wondel.ai Agent Skills — Business, Marketing, UX & Coding Frameworks from Bestselling Books
 
-72 agent skills for Claude, Claude Code, Claude Cowork, Codex, Cursor, OpenClaw, Hermes Agent and other agentskills.io-compatible agents — also packaged as spec-conformant [Agent Plugins](https://agent-plugins.org/): 52 expert frameworks from bestselling books and industry style guides, 6 creative animation skills that build vertical videos in Remotion, plus 14 **metaskills** — guided journeys that orchestrate them step by step to create, improve, or grow a business, website, or app, and to improve code quality, remove technical debt, design code architecture, optimize a conversion flow, or optimize an existing codebase. Each metaskill asks you the decision questions phase by phase and keeps its state in your project's `docs/` folder, so a journey survives across sessions. Browse all skills at [skills.wondel.ai](https://skills.wondel.ai/).
+74 agent skills for Claude, Claude Code, Claude Cowork, Codex, Cursor, OpenClaw, Hermes Agent and other agentskills.io-compatible agents — also packaged as spec-conformant [Agent Plugins](https://agent-plugins.org/): 52 expert frameworks from bestselling books and industry style guides, 8 creative animation skills for vertical video (Remotion builds and AI-video prompts), plus 14 **metaskills** — guided journeys that orchestrate them step by step to create, improve, or grow a business, website, or app, and to improve code quality, remove technical debt, design code architecture, optimize a conversion flow, or optimize an existing codebase. Each metaskill asks you the decision questions phase by phase and keeps its state in your project's `docs/` folder, so a journey survives across sessions. Browse all skills at [skills.wondel.ai](https://skills.wondel.ai/).
 
 ## Installation
 
@@ -92,6 +92,8 @@ npx skills add eledu444/skills/reel-scale --global
 npx skills add eledu444/skills/reel-isometric --global
 npx skills add eledu444/skills/reel-globe --global
 npx skills add eledu444/skills/reel-bar-race --global
+npx skills add eledu444/skills/reel-style-prompts --global
+npx skills add eledu444/skills/reel-montage --global
 
 # Metaskills — guided journeys that orchestrate the skills above
 npx skills add wondelai/skills/create-business --global
@@ -122,7 +124,7 @@ Codex adopted the same open `SKILL.md` standard, so every skill here works in Co
 The same collections also ship in the open [Agent Plugins](https://agent-plugins.org/) format (spec v1.0.0), so any conforming client can install them:
 
 - **Collection plugins** — each `plugins/<collection>/` directory is a self-contained Agent Plugin: a root `plugin.json` manifest plus real copies of its skills under `skills/` — the same 11 collections as the Claude marketplace.
-- **All-in-one bundle** — [`plugins/wondelai-skills/`](plugins/wondelai-skills/) is a single Agent Plugin containing all 72 skills.
+- **All-in-one bundle** — [`plugins/wondelai-skills/`](plugins/wondelai-skills/) is a single Agent Plugin containing all 74 skills.
 - **Installing** — the spec defines the package format; installation is client-specific. Clone this repo and point your client at a plugin directory (e.g. `plugins/marketing-cro` or `plugins/wondelai-skills`). The manifests are generated from [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) (single source of truth) by `scripts/generate-plugins.sh`.
 
 ## Available Skills
@@ -187,6 +189,8 @@ The same collections also ship in the open [Agent Plugins](https://agent-plugins
 | [reel-isometric](https://github.com/eledu444/skills/tree/main/reel-isometric) | Self-building isometric room that switches from day to night | Expanded from @tonistelk's "Claude 6 Animation Skills" guide · built on [Remotion](https://www.remotion.dev/) |
 | [reel-globe](https://github.com/eledu444/skills/tree/main/reel-globe) | Dotted 3D globe with glowing great-circle flight routes from one city | Expanded from @tonistelk's "Claude 6 Animation Skills" guide · built on [Remotion](https://www.remotion.dev/) |
 | [reel-bar-race](https://github.com/eledu444/skills/tree/main/reel-bar-race) | Bar chart race from real, cited data with milestone labels | Expanded from @tonistelk's "Claude 6 Animation Skills" guide · built on [Remotion](https://www.remotion.dev/) |
+| [reel-style-prompts](https://github.com/eledu444/skills/tree/main/reel-style-prompts) | Paired image + motion prompts for AI video models in nine animation styles, with fixes for drift and artifacts | Expanded from @tonistelk's "Claude 9 Animation Styles" guide |
+| [reel-montage](https://github.com/eledu444/skills/tree/main/reel-montage) | Edit short clips into a vertical numbered-list reel with voice, tile-burst ending and loudness pass | Expanded from @tonistelk's "Claude 9 Animation Styles" guide · built on [Remotion](https://www.remotion.dev/) |
 | [create-business](https://skills.wondel.ai/skills/create-business/) | Guided journey: raw idea → validated, positioned, priced business | Orchestrates 10 skills, from jobs-to-be-done to crossing-the-chasm |
 | [create-website](https://skills.wondel.ai/skills/create-website/) | Guided journey: blank page → high-converting website | Orchestrates 10 skills, from storybrand-messaging to steve-jobs-design-review |
 | [create-app](https://skills.wondel.ai/skills/create-app/) | Guided journey: idea → validated, well-architected app | Orchestrates 10 skills, from lean-startup to software-design-philosophy |
@@ -1783,6 +1787,40 @@ Turn a ranking that changes over time into a bar chart race from real, cited dat
 
 ---
 
+### [reel-style-prompts](https://github.com/eledu444/skills/tree/main/reel-style-prompts)
+
+Write paired image + motion prompts for image and image-to-video models (Google Flow / Nano Banana / Veo, ChatGPT, Kling, Runway) with a fixed ten-part anatomy — subject, style rules, pose, scene, exact prop counts, framing, light, lens, grade, and a negative list — so clips come back without duplicated subjects, extra limbs, stray text or a drifting camera. Includes nine style recipes, locked-camera and clean-plate edit prompts, and the handoff for cutting clips into a reel.
+
+**About the source material:** Generalized from the "Claude 9 Animation Styles" guide shared by creator @tonistelk, which pairs image and motion prompts for nine styles and edits the clips into a reel with Claude Code and Remotion. This version is an independent rewrite; it is not affiliated with or endorsed by the guide's author.
+
+**Use when you need to:**
+- Write image and video prompts in a specific animation style
+- Keep a subject, its counts and the camera under control in AI video
+- Fix clips where characters slide out of frame, morph or sprout extra limbs
+
+**Example prompts:**
+- *"/reel-style-prompts Our coffee shop mascot in 6 contrasting animation styles"*
+- *"/reel-style-prompts Stick-figure clip of a dog stealing a sandwich — the camera keeps panning away, fix it"*
+
+---
+
+### [reel-montage](https://github.com/eledu444/skills/tree/main/reel-montage)
+
+Assemble short 16:9 clips into a vertical "N things" list reel in Remotion: particle background, two-line title, one glowing clip card with hard cuts, a numbered list where the current item lights up and future items show only their number, optional voice-over with ducked cut sounds, a tile-burst ending with a call to action, and an ffmpeg loudness pass to about −14 LUFS.
+
+**About the source material:** Generalized from the "Claude 9 Animation Styles" guide shared by creator @tonistelk, which pairs image and motion prompts for nine styles and edits the clips into a reel with Claude Code and Remotion. This version is an independent rewrite; it is not affiliated with or endorsed by the guide's author.
+
+**Use when you need to:**
+- Edit a set of AI-generated or recorded clips into a list reel
+- Make a "9 styles / 7 tools / 5 tips" video for Reels, TikTok or Shorts
+- Add voice-over, cut sounds and platform-ready loudness to a Remotion video
+
+**Example prompts:**
+- *"/reel-montage Build the reel from my 9 clips in public/clips, title '9 Claude Animation styles'"*
+- *"/reel-montage 5 tools I use every day — no voice, end with 'Save this for later'"*
+
+---
+
 ## Learn More: The Skills Ecosystem
 
 Want to go deeper with skills — how they work, how to create your own, and what's available across the community?
@@ -1800,7 +1838,7 @@ Developer Toolkit is a comprehensive learning platform for mastering AI-assisted
 
 ## Work With Us
 
-These 72 skills are the open-source tip of what we do. **[Wondel.ai](https://skills.wondel.ai/work-with-us/)** builds custom Claude skills, agents, and MCP integrations — shipped to production, not demoed.
+These 74 skills are the open-source tip of what we do. **[Wondel.ai](https://skills.wondel.ai/work-with-us/)** builds custom Claude skills, agents, and MCP integrations — shipped to production, not demoed.
 
 - **Skill sprints** — a focused, eval-backed skill scoped and shipped fast
 - **Custom builds** — production AI systems combining skills, agents, and MCP integrations
@@ -1871,7 +1909,7 @@ The methodologies and frameworks referenced in these skills are the intellectual
 - **Lean Analytics**: Alistair Croll, Benjamin Yoskovitz
 - **Google Developer Documentation Style Guide**: Google LLC, adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **AI Developer Toolkit & Harness Audit Methodology**: Michal Jaskolski / Wondel.ai (MIT License, [developertoolkit.ai](https://developertoolkit.ai/en/ladder/)); Autonomy Ladder levels originated by Dan Shapiro
-- **Creative animation skills (reel-explainer, reel-versus, reel-scale, reel-isometric, reel-globe, reel-bar-race)**: independent rewrites expanded from the "Claude 6 Animation Skills" guide shared by @tonistelk; built on [Remotion](https://www.remotion.dev/), whose own license terms apply to projects that use it
+- **Creative animation skills (reel-explainer, reel-versus, reel-scale, reel-isometric, reel-globe, reel-bar-race, reel-style-prompts, reel-montage)**: independent rewrites expanded from the "Claude 6 Animation Skills" guide shared by @tonistelk; reel-style-prompts and reel-montage generalized from the same author's "Claude 9 Animation Styles" guide; built on [Remotion](https://www.remotion.dev/), whose own license terms apply to projects that use it
 
 The 14 metaskills (create/improve/grow × business/website/app, improve-code-quality, remove-technical-debt, design-code-architecture, conversion-optimization, architecture-optimization) are orchestration workflows authored by Wondel.ai. They sequence and invoke the skills above; the frameworks they reference remain the intellectual property of the authors listed here.
 
