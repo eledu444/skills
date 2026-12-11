@@ -1,6 +1,6 @@
 # Wondel.ai Agent Skills — Business, Marketing, UX & Coding Frameworks from Bestselling Books
 
-66 agent skills for Claude, Claude Code, Claude Cowork, Codex, Cursor, OpenClaw, Hermes Agent and other agentskills.io-compatible agents — also packaged as spec-conformant [Agent Plugins](https://agent-plugins.org/): 52 expert frameworks from bestselling books and industry style guides, plus 14 **metaskills** — guided journeys that orchestrate them step by step to create, improve, or grow a business, website, or app, and to improve code quality, remove technical debt, design code architecture, optimize a conversion flow, or optimize an existing codebase. Each metaskill asks you the decision questions phase by phase and keeps its state in your project's `docs/` folder, so a journey survives across sessions. Browse all skills at [skills.wondel.ai](https://skills.wondel.ai/).
+72 agent skills for Claude, Claude Code, Claude Cowork, Codex, Cursor, OpenClaw, Hermes Agent and other agentskills.io-compatible agents — also packaged as spec-conformant [Agent Plugins](https://agent-plugins.org/): 52 expert frameworks from bestselling books and industry style guides, 6 creative animation skills that build vertical videos in Remotion, plus 14 **metaskills** — guided journeys that orchestrate them step by step to create, improve, or grow a business, website, or app, and to improve code quality, remove technical debt, design code architecture, optimize a conversion flow, or optimize an existing codebase. Each metaskill asks you the decision questions phase by phase and keeps its state in your project's `docs/` folder, so a journey survives across sessions. Browse all skills at [skills.wondel.ai](https://skills.wondel.ai/).
 
 ## Installation
 
@@ -85,6 +85,14 @@ npx skills add wondelai/skills/lean-analytics --global
 npx skills add wondelai/skills/technical-documentation --global
 npx skills add wondelai/skills/harness-audit --global
 
+# Creative animation (this fork) — vertical videos built in code with Remotion
+npx skills add eledu444/skills/reel-explainer --global
+npx skills add eledu444/skills/reel-versus --global
+npx skills add eledu444/skills/reel-scale --global
+npx skills add eledu444/skills/reel-isometric --global
+npx skills add eledu444/skills/reel-globe --global
+npx skills add eledu444/skills/reel-bar-race --global
+
 # Metaskills — guided journeys that orchestrate the skills above
 npx skills add wondelai/skills/create-business --global
 npx skills add wondelai/skills/create-website --global
@@ -107,14 +115,14 @@ npx skills add wondelai/skills/architecture-optimization --global
 Codex adopted the same open `SKILL.md` standard, so every skill here works in Codex CLI too:
 
 - **Individual skills** — the `npx skills add wondelai/skills/<name>` commands above target Codex as well (Codex is a supported [agentskills.io](https://agentskills.io) agent).
-- **As Codex plugins** — this repo ships a Codex plugin marketplace at [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) with the same 10 collections. In a clone, Codex auto-discovers it (and the skills under `.agents/skills/`); manage installs from the `/plugins` menu in the Codex TUI. The Codex manifests are generated from `.claude-plugin/marketplace.json` (single source of truth) by `scripts/generate-plugins.sh`.
+- **As Codex plugins** — this repo ships a Codex plugin marketplace at [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) with the same 11 collections. In a clone, Codex auto-discovers it (and the skills under `.agents/skills/`); manage installs from the `/plugins` menu in the Codex TUI. The Codex manifests are generated from `.claude-plugin/marketplace.json` (single source of truth) by `scripts/generate-plugins.sh`.
 
 ### Via Agent Plugins (agent-plugins.org)
 
 The same collections also ship in the open [Agent Plugins](https://agent-plugins.org/) format (spec v1.0.0), so any conforming client can install them:
 
-- **Collection plugins** — each `plugins/<collection>/` directory is a self-contained Agent Plugin: a root `plugin.json` manifest plus real copies of its skills under `skills/` — the same 10 collections as the Claude marketplace.
-- **All-in-one bundle** — [`plugins/wondelai-skills/`](plugins/wondelai-skills/) is a single Agent Plugin containing all 66 skills.
+- **Collection plugins** — each `plugins/<collection>/` directory is a self-contained Agent Plugin: a root `plugin.json` manifest plus real copies of its skills under `skills/` — the same 11 collections as the Claude marketplace.
+- **All-in-one bundle** — [`plugins/wondelai-skills/`](plugins/wondelai-skills/) is a single Agent Plugin containing all 72 skills.
 - **Installing** — the spec defines the package format; installation is client-specific. Clone this repo and point your client at a plugin directory (e.g. `plugins/marketing-cro` or `plugins/wondelai-skills`). The manifests are generated from [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) (single source of truth) by `scripts/generate-plugins.sh`.
 
 ## Available Skills
@@ -173,6 +181,12 @@ The same collections also ship in the open [Agent Plugins](https://agent-plugins
 | [lean-analytics](https://skills.wondel.ai/skills/lean-analytics/) | One Metric That Matters, metrics by business model and stage, benchmarks | [Alistair Croll](https://x.com/acroll) & [Ben Yoskovitz](https://x.com/byosko)'s [*"Lean Analytics"*](https://www.amazon.com/Lean-Analytics-Better-Startup-Faster/dp/1449335675?tag=wondelai00-20) |
 | [technical-documentation](https://skills.wondel.ai/skills/technical-documentation/) | Audit, write, and improve developer docs: reader fit, procedures, code samples, API reference, changelogs | [Google](https://developers.google.com/style)'s *Developer Documentation Style Guide* |
 | [harness-audit](https://skills.wondel.ai/skills/harness-audit/) | Audit and harden a repo's AI coding agent harness across the 6 Factory Stations and Autonomy Ladder (L0–L5) | [AI Developer Toolkit](https://developertoolkit.ai/en/ladder/) & [`@wondelai/harness-audit`](https://github.com/wondelai/harness-audit) |
+| [reel-explainer](https://github.com/eledu444/skills/tree/main/reel-explainer) | 3D-cartoon science explainer reel from a "what happens when" question | Expanded from @tonistelk's "Claude 6 Animation Skills" guide · built on [Remotion](https://www.remotion.dev/) |
+| [reel-versus](https://github.com/eledu444/skills/tree/main/reel-versus) | Split-screen A vs B reel with live counters on a shared clock | Expanded from @tonistelk's "Claude 6 Animation Skills" guide · built on [Remotion](https://www.remotion.dev/) |
+| [reel-scale](https://github.com/eledu444/skills/tree/main/reel-scale) | True-to-scale height/size comparison reel with a camera pull-back | Expanded from @tonistelk's "Claude 6 Animation Skills" guide · built on [Remotion](https://www.remotion.dev/) |
+| [reel-isometric](https://github.com/eledu444/skills/tree/main/reel-isometric) | Self-building isometric room that switches from day to night | Expanded from @tonistelk's "Claude 6 Animation Skills" guide · built on [Remotion](https://www.remotion.dev/) |
+| [reel-globe](https://github.com/eledu444/skills/tree/main/reel-globe) | Dotted 3D globe with glowing great-circle flight routes from one city | Expanded from @tonistelk's "Claude 6 Animation Skills" guide · built on [Remotion](https://www.remotion.dev/) |
+| [reel-bar-race](https://github.com/eledu444/skills/tree/main/reel-bar-race) | Bar chart race from real, cited data with milestone labels | Expanded from @tonistelk's "Claude 6 Animation Skills" guide · built on [Remotion](https://www.remotion.dev/) |
 | [create-business](https://skills.wondel.ai/skills/create-business/) | Guided journey: raw idea → validated, positioned, priced business | Orchestrates 10 skills, from jobs-to-be-done to crossing-the-chasm |
 | [create-website](https://skills.wondel.ai/skills/create-website/) | Guided journey: blank page → high-converting website | Orchestrates 10 skills, from storybrand-messaging to steve-jobs-design-review |
 | [create-app](https://skills.wondel.ai/skills/create-app/) | Guided journey: idea → validated, well-architected app | Orchestrates 10 skills, from lean-startup to software-design-philosophy |
@@ -1667,6 +1681,108 @@ Guided journey for a working codebase grown slow and tangled: measure before opt
 
 ---
 
+### [reel-explainer](https://github.com/eledu444/skills/tree/main/reel-explainer)
+
+Turn a "what happens when / what if" question into a 6-8 second vertical 3D-cartoon science explainer, built in code with Remotion. Writes and fact-checks an 8-word answer first, then builds three beats — the everyday hook, a zoom into the mechanism with friendly characters and pill labels, and a word-by-word payoff with a camera punch-in — in a glossy soft-3D look made from SVG.
+
+**About the source material:** Expanded from the "Claude 6 Animation Skills" guide shared by creator @tonistelk — one-line slash commands that have Claude build vertical 1080×1920 animations in [Remotion](https://www.remotion.dev/). This version is an independent rewrite that adds fact- and data-checking, implementation references, deterministic rendering and a pre-delivery frame check; it is not affiliated with or endorsed by the guide's author.
+
+**Use when you need to:**
+- Explain how something works in a short vertical video
+- Make a science short for TikTok, Reels or Shorts
+- Animate a mechanism (molecules, cells, gears) with characters and labels
+
+**Example prompts:**
+- *"/reel-explainer What happens when you drink coffee?"*
+- *"/reel-explainer Why do onions make you cry?"*
+
+---
+
+### [reel-versus](https://github.com/eledu444/skills/tree/main/reel-versus)
+
+Compare two habits or choices on one screen: A on top, B on the bottom, a shared day clock on the divider, and a counter per side that ticks with a "+1" each time that side acts. Picks a fair time frame, computes and hand-checks the counts, highlights the winner and ends on an honest takeaway.
+
+**About the source material:** Expanded from the "Claude 6 Animation Skills" guide shared by creator @tonistelk — one-line slash commands that have Claude build vertical 1080×1920 animations in [Remotion](https://www.remotion.dev/). This version is an independent rewrite that adds fact- and data-checking, implementation references, deterministic rendering and a pre-delivery frame check; it is not affiliated with or endorsed by the guide's author.
+
+**Use when you need to:**
+- Show how a habit compounds against another over time
+- Make a "this vs that" reel with real counts
+- Visualize frequency differences (daily vs weekly, hourly vs daily)
+
+**Example prompts:**
+- *"/reel-versus Posting daily vs once a week"*
+- *"/reel-versus 1 workout a day vs 3 a week"*
+
+---
+
+### [reel-scale](https://github.com/eledu444/skills/tree/main/reel-scale)
+
+Show how big something really is next to something familiar, drawn to one pixels-per-meter scale that is never cheated. Sources and double-checks measurements, raises the larger object from the ground while the camera pulls back, slides "2×, 3×…" marks up its side, and ends on an honest "≈ N× taller".
+
+**About the source material:** Expanded from the "Claude 6 Animation Skills" guide shared by creator @tonistelk — one-line slash commands that have Claude build vertical 1080×1920 animations in [Remotion](https://www.remotion.dev/). This version is an independent rewrite that adds fact- and data-checking, implementation references, deterministic rendering and a pre-delivery frame check; it is not affiliated with or endorsed by the guide's author.
+
+**Use when you need to:**
+- Compare heights or sizes of buildings, mountains, animals or ships
+- Make a "true scale" reel
+- Prove a size claim visually
+
+**Example prompts:**
+- *"/reel-scale How tall is Burj Khalifa next to the Pyramids, really?"*
+- *"/reel-scale Statue of Liberty next to the Eiffel Tower"*
+
+---
+
+### [reel-isometric](https://github.com/eledu444/skills/tree/main/reel-isometric)
+
+Build a cozy isometric diorama that assembles itself: 25-40 pieces drop in with a bounce and a shadow, back to front, while a "PIECES n / N" counter fills; when the last piece lands the room switches from day to night and lamps, screens and signs glow.
+
+**About the source material:** Expanded from the "Claude 6 Animation Skills" guide shared by creator @tonistelk — one-line slash commands that have Claude build vertical 1080×1920 animations in [Remotion](https://www.remotion.dev/). This version is an independent rewrite that adds fact- and data-checking, implementation references, deterministic rendering and a pre-delivery frame check; it is not affiliated with or endorsed by the guide's author.
+
+**Use when you need to:**
+- Make a self-building isometric room, shop or tiny world
+- Create a satisfying "built in 3 seconds" reel
+- Showcase a workspace or brand setting in isometric style
+
+**Example prompts:**
+- *"/reel-isometric A tiny creator studio, built in 3 seconds"*
+- *"/reel-isometric A cozy coffee shop at the corner"*
+
+---
+
+### [reel-globe](https://github.com/eledu444/skills/tree/main/reel-globe)
+
+Show where you can fly from one city: a land-masked dot globe (Natural Earth via d3-geo) rotates to center the departure airport, then glowing great-circle arcs draw out to verified destinations with a light traveling along each and a pulse on arrival.
+
+**About the source material:** Expanded from the "Claude 6 Animation Skills" guide shared by creator @tonistelk — one-line slash commands that have Claude build vertical 1080×1920 animations in [Remotion](https://www.remotion.dev/). This version is an independent rewrite that adds fact- and data-checking, implementation references, deterministic rendering and a pre-delivery frame check; it is not affiliated with or endorsed by the guide's author.
+
+**Use when you need to:**
+- Visualize flight routes, travel or connections from one place
+- Show a network or reach spreading across the world
+- Make a globe animation for a city or company
+
+**Example prompts:**
+- *"/reel-globe Flight routes leaving Cairo"*
+- *"/reel-globe Direct flights from Lisbon to the Americas"*
+
+---
+
+### [reel-bar-race](https://github.com/eledu444/skills/tree/main/reel-bar-race)
+
+Turn a ranking that changes over time into a bar chart race from real, cited data: values are interpolated then ranked so bars slide past each other, the axis follows the leader, a huge year counter runs in the corner, and milestones are detected from the data itself.
+
+**About the source material:** Expanded from the "Claude 6 Animation Skills" guide shared by creator @tonistelk — one-line slash commands that have Claude build vertical 1080×1920 animations in [Remotion](https://www.remotion.dev/). This version is an independent rewrite that adds fact- and data-checking, implementation references, deterministic rendering and a pre-delivery frame check; it is not affiliated with or endorsed by the guide's author.
+
+**Use when you need to:**
+- Show how a top-10 ranking changed over decades
+- Animate population, GDP, energy or company data
+- Make a data-driven reel with a visible source
+
+**Example prompts:**
+- *"/reel-bar-race Most populous countries in Africa, 1950 → 2025"*
+- *"/reel-bar-race Largest economies by GDP, 1980 → 2023"*
+
+---
+
 ## Learn More: The Skills Ecosystem
 
 Want to go deeper with skills — how they work, how to create your own, and what's available across the community?
@@ -1684,7 +1800,7 @@ Developer Toolkit is a comprehensive learning platform for mastering AI-assisted
 
 ## Work With Us
 
-These 66 skills are the open-source tip of what we do. **[Wondel.ai](https://skills.wondel.ai/work-with-us/)** builds custom Claude skills, agents, and MCP integrations — shipped to production, not demoed.
+These 72 skills are the open-source tip of what we do. **[Wondel.ai](https://skills.wondel.ai/work-with-us/)** builds custom Claude skills, agents, and MCP integrations — shipped to production, not demoed.
 
 - **Skill sprints** — a focused, eval-backed skill scoped and shipped fast
 - **Custom builds** — production AI systems combining skills, agents, and MCP integrations
@@ -1755,6 +1871,7 @@ The methodologies and frameworks referenced in these skills are the intellectual
 - **Lean Analytics**: Alistair Croll, Benjamin Yoskovitz
 - **Google Developer Documentation Style Guide**: Google LLC, adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **AI Developer Toolkit & Harness Audit Methodology**: Michal Jaskolski / Wondel.ai (MIT License, [developertoolkit.ai](https://developertoolkit.ai/en/ladder/)); Autonomy Ladder levels originated by Dan Shapiro
+- **Creative animation skills (reel-explainer, reel-versus, reel-scale, reel-isometric, reel-globe, reel-bar-race)**: independent rewrites expanded from the "Claude 6 Animation Skills" guide shared by @tonistelk; built on [Remotion](https://www.remotion.dev/), whose own license terms apply to projects that use it
 
 The 14 metaskills (create/improve/grow × business/website/app, improve-code-quality, remove-technical-debt, design-code-architecture, conversion-optimization, architecture-optimization) are orchestration workflows authored by Wondel.ai. They sequence and invoke the skills above; the frameworks they reference remain the intellectual property of the authors listed here.
 
