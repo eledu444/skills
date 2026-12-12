@@ -1,10 +1,10 @@
 ---
 name: reel-style-prompts
-description: 'Write paired image + motion prompts for AI image and image-to-video models (Google Flow / Nano Banana / Veo, ChatGPT, Kling, Runway, Midjourney) in a chosen animation style, using a fixed ten-part prompt anatomy that keeps subjects, counts and camera under control. Use when the user types /reel-style-prompts, or asks for image prompts, video prompts, a "style" clip, prompts for N animation styles, a consistent look across clips, or fixes for AI video problems (characters sliding out of frame, extra limbs, morphing, text artifacts, camera drift). Covers nine style recipes (low-poly, paper-cutout puppets, battle simulator, stick figures, flat glow, pixel diorama, 3D relief map, glossy space, sketchbook), the motion-prompt structure, locked-camera and clean-plate edits, and how to cut the clips for a reel. To assemble finished clips into a vertical reel use reel-montage.'
+description: 'Write paired image + motion prompts for AI image and image-to-video models (Google Flow / Nano Banana / Veo, ChatGPT, Kling, Runway, Midjourney) in a chosen animation style, using a fixed ten-part prompt anatomy that keeps subjects, counts and camera under control. Use when the user types /reel-style-prompts, or asks for image prompts, video prompts, a "style" clip, prompts for N animation styles, a consistent look across clips, or fixes for AI video problems (characters sliding out of frame, extra limbs, morphing, text artifacts, camera drift). Covers nine style recipes (low-poly, paper-cutout puppets, battle simulator, stick figures, flat glow, pixel diorama, 3D relief map, glossy space, sketchbook), the motion-prompt structure, locked-camera and clean-plate edits, and how to cut the clips for a reel. To assemble finished clips into a vertical reel use reel-montage; to restyle one existing character or scene across styles in 9:16 (image-to-image), use estilos-animacion-ia instead.'
 license: MIT
 metadata:
   author: wondelai
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Reel Style Prompts
@@ -74,7 +74,7 @@ See [references/style-recipes.md](references/style-recipes.md) when choosing or 
 **Core concept:** In a fast montage each style is on screen ~1.3-2 s, so generate 8 s, then keep the best 1.5 s.
 
 **Key insights:**
-- Speed clips up ×1.5-2.2 and keep the window with the most action (in Remotion: `playbackRate` + `startFrom`/`trimBefore` on `<OffthreadVideo>` — no re-encode needed)
+- Speed clips up ×1.5-2.2 and keep the window with the most action (in Remotion: `playbackRate` + `trimBefore` on `<OffthreadVideo>` — no re-encode needed)
 - Name files `01.mp4 … 09.mp4` in viewing order; keep all 16:9 at the same resolution
 - Generate one or two spare clips: some styles fail more often (hands, pixel art drifting to painting)
 - Hand the clips to the reel-montage skill for assembly

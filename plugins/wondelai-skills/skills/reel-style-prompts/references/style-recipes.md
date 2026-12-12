@@ -146,4 +146,4 @@ Before montage, check every clip:
 - No text, letters or watermark artifacts in any frame
 - The subject stays in frame in the window you plan to keep
 - The style holds (pixel art still pixel art at the end; facets still facets)
-- Note the best 1.5-2 s window (start time) for each clip, for reel-montage's `startFrom`
+- Note the best 1.5-2 s window (start time) for each clip, for reel-montage's `trimBefore`
