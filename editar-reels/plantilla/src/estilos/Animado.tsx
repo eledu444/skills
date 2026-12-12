@@ -6,6 +6,7 @@ import React from "react";
 import { AbsoluteFill, staticFile, useVideoConfig } from "remotion";
 import { CTA_SEG, TRANSICION } from "../estilo";
 import type { Guion } from "../tipos";
+import { Capas, Fondo } from "../componentes/Capas";
 import { Cta } from "../componentes/Cta";
 import { EscenaAnimada } from "../componentes/EscenaAnimada";
 import { GANCHO_SEG } from "./duracion";
@@ -29,11 +30,9 @@ export const Animado: React.FC<{ g: Guion }> = ({ g }) => {
     />
   );
   return (
-    <AbsoluteFill
-      style={{
-        background: `radial-gradient(circle at 30% 20%, #2a2a3a, ${g.fondo})`,
-      }}
-    >
+    <AbsoluteFill>
+      <Fondo />
+      <Capas />
       {g.voz ? <Audio src={staticFile(g.voz)} /> : null}
       <TransitionSeries>
         <TransitionSeries.Sequence
@@ -47,7 +46,6 @@ export const Animado: React.FC<{ g: Guion }> = ({ g }) => {
               duracion: GANCHO_SEG,
               sfx: "pop",
             }}
-            acento={g.acento}
             escala={1.1}
           />
         </TransitionSeries.Sequence>
@@ -58,7 +56,7 @@ export const Animado: React.FC<{ g: Guion }> = ({ g }) => {
               name={`Escena ${i + 1}`}
               durationInFrames={Math.round(e.duracion * fps)}
             >
-              <EscenaAnimada escena={e} acento={g.acento} />
+              <EscenaAnimada escena={e} />
             </TransitionSeries.Sequence>
           </React.Fragment>
         ))}
@@ -67,9 +65,19 @@ export const Animado: React.FC<{ g: Guion }> = ({ g }) => {
           name="CTA"
           durationInFrames={Math.round(CTA_SEG * fps)}
         >
-          <Cta texto={g.cta} acento={g.acento} />
+          <EscenaAnimada
+            escena={{
+              tipo: "titulo",
+              texto: g.gancho,
+              duracion: CTA_SEG,
+              sfx: "ninguno",
+            }}
+            escala={0.75}
+          />
+          <Cta texto={g.cta} />
         </TransitionSeries.Sequence>
       </TransitionSeries>
+      <Capas delante />
     </AbsoluteFill>
   );
 };

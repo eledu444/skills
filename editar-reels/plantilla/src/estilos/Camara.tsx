@@ -16,16 +16,16 @@ export const Camara: React.FC<{ g: Guion }> = ({ g }) => {
   const t = frame / fps;
   const tramo = g.cortes.filter((c) => c <= t).length;
   return (
-    <AbsoluteFill style={{ backgroundColor: g.fondo }}>
+    <AbsoluteFill>
       {g.video ? (
         <AbsoluteFill style={{ scale: tramo % 2 === 1 ? 1.12 : 1 }}>
           <Video
             src={staticFile(g.video)}
-            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            style={{ width: 1080, height: 1920 }}
           />
         </AbsoluteFill>
       ) : null}
-      <Subtitulos subtitulos={g.subtitulos} acento={g.acento} top={1180} />
+      <Subtitulos subtitulos={g.subtitulos} top={1180} />
     </AbsoluteFill>
   );
 };

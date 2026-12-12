@@ -1,10 +1,10 @@
 ---
 name: editar-reels
-description: 'Edita Reels, TikToks y Shorts verticales con código (Remotion + FFmpeg), sin créditos de IA de vídeo. Úsala cuando Edu quiera: (1) editar un vídeo grabado a cámara quitando pausas y frases repetidas, (2) aplicarle un estilo (a cámara con subtítulos, pantalla dividida o animado), (3) crear un reel animado desde cero a partir de una idea o guion, (4) revisar un reel antes de publicarlo (gancho, ritmo, volumen, efectos de sonido).'
+description: 'Edita Reels, TikToks y Shorts verticales con código (Remotion + FFmpeg), sin créditos de IA de vídeo. Úsala cuando Edu quiera: (1) editar un vídeo grabado a cámara quitando pausas y frases repetidas, (2) aplicarle un estilo (a cámara con subtítulos, pantalla dividida o animado), (3) crear un reel animado desde cero a partir de una idea o guion, (4) darle un look visual (neón, pizarra, risografía, cómic, pixel art, noir, constructivismo, vector plano, retro 3D, tinta) o hacer un catálogo de estilos para un cliente, (5) revisar un reel antes de publicarlo (gancho, ritmo, volumen, efectos de sonido).'
 license: MIT
 metadata:
   author: eledu444
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Editar Reels
@@ -22,6 +22,34 @@ Sistema reutilizable para editar vídeos verticales (1080×1920, 30 fps) con có
 | `camara` | Hablas a cámara. Subtítulos grandes, zoom alterno en cada corte, gancho y CTA encima | Vídeo grabado |
 | `split` | Tú arriba y animaciones de apoyo abajo (listas, números, titulares) | Vídeo y `escenas` |
 | `animado` | Reel desde cero, con tipografía animada, transiciones y efectos de sonido | Solo `escenas`. La voz es opcional |
+
+## Temas visuales
+
+`"tema"` en `guion.json` cambia el look completo del reel: tipografía, paleta, fondo, texturas, forma de resaltar las `*palabras*` y animación de entrada. Todo está hecho con código y no gasta créditos.
+
+| Tema | Look | Animación |
+|---|---|---|
+| `base` | Oscuro, Montserrat y amarillo | Rebote |
+| `neon` | Brillo cian y magenta con líneas de neón | Parpadeo glitch |
+| `pizarra` | Tiza sobre pizarra verde | Se escribe de izquierda a derecha |
+| `riso` | Papel e impresión a dos tintas desplazadas | Stop-motion |
+| `comic` | Trama de puntos, viñeta y textos en caja | Golpe de sello |
+| `pixel` | Fuente 8 bits, píxeles y líneas de TV | Stop-motion |
+| `noir` | Blanco y negro, luz de persiana, rojo | Fundido lento |
+| `constructivismo` | Crema, rojo y negro, diagonales | Entra de golpe |
+| `flat` | Pastel con formas flotantes | Rebote |
+| `retro3d` | Cromado, sol retro y rejilla | Giro 3D |
+| `tinta` | Serif sobre papel con garabato a mano | Fundido |
+
+Para elegir según la marca o el cliente, lee [references/temas.md](references/temas.md). `acento` y `fondo` (si no son `null`) sobrescriben los colores del tema. Sobre vídeo (estilos `camara` y `split`) los subtítulos siguen en blanco con contorno, para que se lean siempre, pero usan la fuente y el acento del tema.
+
+**Catálogo de estilos:** la composición `Catalogo` muestra la misma frase en los 10 temas, 1,6 s cada uno, unos 20 s en total. Sirve como reel ("10 estilos en 20 segundos") y como muestrario para que un cliente elija antes de producir:
+
+```bash
+node scripts/render.mjs --comp Catalogo   # -> out/catalogo.mp4
+```
+
+La frase, la intro, el CTA, los segundos y la lista de temas se cambian en `defaultProps` de `src/Root.tsx`.
 
 ## Flujo
 
@@ -66,8 +94,9 @@ node scripts/revisar.mjs out/reel.mp4   # solo revisar
 
 ## Personalizar la marca
 
+- Look: `tema` en `guion.json`. Para un tema nuevo, copia uno en `src/temas.ts` y cambia tipografía, colores, capas y animación.
 - Colores: `acento` y `fondo` en `guion.json`.
-- Fuente: Montserrat va incluida en `public/fonts`. Para cambiarla, sustituye los archivos y `src/estilo.ts`.
+- Fuentes: van incluidas en `public/fonts` (Montserrat, Bebas Neue, Bangers, Press Start 2P, Permanent Marker y DM Serif Display; licencias en `LEEME.txt`). Se registran en `src/estilo.ts`.
 - Efectos de sonido: `public/sfx/{whoosh,pop,ding,click}.wav` se generaron con FFmpeg y puedes reemplazarlos por los tuyos con el mismo nombre. Cada escena puede llevar `"sfx"`.
 
 ## Límites

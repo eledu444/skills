@@ -16,10 +16,11 @@ export type Guion = {
   video: string | null; // archivo en public/ (p. ej. "cortado.mp4")
   duracion: number; // segundos del video cortado (camara/split)
   cortes: number[]; // segundos donde hay un corte en el video cortado
+  tema: string; // base | neon | pizarra | riso | comic | pixel | noir | constructivismo | flat | retro3d | tinta
   gancho: string; // usa *palabra* para resaltar
   cta: string;
-  acento: string;
-  fondo: string;
+  acento: string | null; // null = el del tema
+  fondo: string | null; // null = el del tema
   subtitulos: Subtitulo[];
   escenas: Escena[];
   voz: string | null; // locución en public/ (estilo animado)

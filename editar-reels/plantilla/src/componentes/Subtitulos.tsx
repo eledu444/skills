@@ -5,19 +5,21 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { contorno, fontFamily } from "../estilo";
+import { useTema } from "../contexto";
+import { contorno } from "../estilo";
 import type { Subtitulo } from "../tipos";
 
-// Subtítulos grandes por bloques de 2-4 palabras; la última palabra en color de acento.
-export const Subtitulos: React.FC<{
-  subtitulos: Subtitulo[];
-  acento: string;
-  top: number;
-}> = ({ subtitulos, acento, top }) => {
+// Subtítulos grandes por bloques de 2-4 palabras con la fuente del tema;
+// siempre blancos con contorno para leerse sobre cualquier video.
+export const Subtitulos: React.FC<{ subtitulos: Subtitulo[]; top: number }> = ({
+  subtitulos,
+  top,
+}) => {
+  const t = useTema();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const t = frame / fps;
-  const actual = subtitulos.find((s) => t >= s.inicio && t < s.fin);
+  const seg = frame / fps;
+  const actual = subtitulos.find((s) => seg >= s.inicio && seg < s.fin);
   if (!actual) return null;
   const desde = Math.round(actual.inicio * fps);
   const pop = spring({ frame: frame - desde, fps, config: { damping: 14 } });
@@ -31,12 +33,12 @@ export const Subtitulos: React.FC<{
           left: 80,
           right: 80,
           textAlign: "center",
-          fontFamily,
-          fontWeight: 900,
-          fontSize: 78,
-          lineHeight: 1.1,
+          fontFamily: t.titulo,
+          fontWeight: t.peso,
+          fontSize: 78 * t.escala,
+          lineHeight: 1.15,
           color: "white",
-          textTransform: "uppercase",
+          textTransform: t.mayus ? "uppercase" : "none",
           textShadow: contorno,
           WebkitTextStroke: "3px black",
           paintOrder: "stroke fill",
@@ -46,7 +48,7 @@ export const Subtitulos: React.FC<{
         {palabras.map((p, i) => (
           <span
             key={i}
-            style={{ color: i === palabras.length - 1 ? acento : "white" }}
+            style={{ color: i === palabras.length - 1 ? t.acento : "white" }}
           >
             {p}
             {i < palabras.length - 1 ? " " : ""}

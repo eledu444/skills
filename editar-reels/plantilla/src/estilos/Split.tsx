@@ -1,15 +1,16 @@
 import { Video } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from "remotion";
 import type { Guion } from "../tipos";
+import { Capas, Fondo } from "../componentes/Capas";
 import { EscenaAnimada } from "../componentes/EscenaAnimada";
 import { Subtitulos } from "../componentes/Subtitulos";
 
-// Pantalla dividida: tú arriba, animaciones de apoyo abajo, subtítulos en la unión.
+// Pantalla dividida: tú arriba, animaciones de apoyo con el tema abajo, subtítulos en la unión.
 export const Split: React.FC<{ g: Guion }> = ({ g }) => {
   const { fps } = useVideoConfig();
   let desde = 0;
   return (
-    <AbsoluteFill style={{ backgroundColor: g.fondo }}>
+    <AbsoluteFill>
       <div
         style={{
           position: "absolute",
@@ -22,8 +23,19 @@ export const Split: React.FC<{ g: Guion }> = ({ g }) => {
       >
         {g.video ? (
           // El video ya es 1080x1920: se centra y se recorta la franja del medio.
-          <div style={{ position: "absolute", top: -480, left: 0, width: 1080, height: 1920 }}>
-            <Video src={staticFile(g.video)} style={{ width: 1080, height: 1920 }} />
+          <div
+            style={{
+              position: "absolute",
+              top: -480,
+              left: 0,
+              width: 1080,
+              height: 1920,
+            }}
+          >
+            <Video
+              src={staticFile(g.video)}
+              style={{ width: 1080, height: 1920 }}
+            />
           </div>
         ) : null}
       </div>
@@ -34,8 +46,11 @@ export const Split: React.FC<{ g: Guion }> = ({ g }) => {
           left: 0,
           width: 1080,
           height: 960,
+          overflow: "hidden",
         }}
       >
+        <Fondo />
+        <Capas />
         {g.escenas.map((e, i) => {
           const from = Math.round(desde * fps);
           desde += e.duracion;
@@ -47,12 +62,13 @@ export const Split: React.FC<{ g: Guion }> = ({ g }) => {
               durationInFrames={Math.round(e.duracion * fps)}
               premountFor={fps}
             >
-              <EscenaAnimada escena={e} acento={g.acento} escala={0.8} />
+              <EscenaAnimada escena={e} escala={0.8} />
             </Sequence>
           );
         })}
+        <Capas delante />
       </div>
-      <Subtitulos subtitulos={g.subtitulos} acento={g.acento} top={890} />
+      <Subtitulos subtitulos={g.subtitulos} top={890} />
     </AbsoluteFill>
   );
 };

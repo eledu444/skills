@@ -2,30 +2,42 @@ import {
   AbsoluteFill,
   interpolate,
   Sequence,
-  spring,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { clamp, fontFamily } from "../estilo";
+import { useTema } from "../contexto";
+import { clamp } from "../estilo";
 import type { Escena } from "../tipos";
+import { useEntrada } from "./animar";
 import { Efecto } from "./Efecto";
 import { TextoAcento } from "./TextoAcento";
 
-// Una escena de texto animado (tipografía cinética). Se usa a pantalla
+// Una escena de texto animado con el look del tema activo. Se usa a pantalla
 // completa en el estilo "animado" y en la mitad inferior en "split".
-export const EscenaAnimada: React.FC<{
-  escena: Escena;
-  acento: string;
-  escala?: number;
-}> = ({ escena, acento, escala = 1 }) => {
+export const EscenaAnimada: React.FC<{ escena: Escena; escala?: number }> = ({
+  escena,
+  escala = 1,
+}) => {
+  const t = useTema();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const entrada = spring({ frame, fps, config: { damping: 12 } });
-  const base: React.CSSProperties = {
-    fontFamily,
-    color: "white",
+  const entrada = useEntrada();
+  const k = escala * t.escala;
+  const titular: React.CSSProperties = {
+    fontFamily: t.titulo,
+    fontWeight: t.peso,
+    color: t.tinta,
     textAlign: "center",
-    padding: "0 80px",
+    textTransform: t.mayus ? "uppercase" : "none",
+    ...t.sombraTitulo(t),
+  };
+  const secundario: React.CSSProperties = {
+    fontFamily: t.texto,
+    fontWeight: t.texto === "Montserrat" ? 700 : 400,
+    color: t.etiqueta ?? t.tinta,
+    textAlign: "center",
+    padding: "0 90px",
+    opacity: interpolate(frame, [0.4 * fps, 0.8 * fps], [0, 0.9], clamp),
   };
 
   if (escena.tipo === "lista") {
@@ -45,46 +57,22 @@ export const EscenaAnimada: React.FC<{
         {escena.detalle ? (
           <div
             style={{
-              ...base,
+              ...secundario,
               padding: 0,
-              fontWeight: 800,
-              fontSize: 56 * escala,
-              color: acento,
+              opacity: 1,
+              fontSize: 52 * escala,
+              color: t.acento,
               marginBottom: 40 * escala,
             }}
           >
             {escena.detalle}
           </div>
         ) : null}
-        {items.map((item, i) => {
-          const s = spring({
-            frame: frame - i * paso,
-            fps,
-            config: { damping: 14 },
-          });
-          return (
-            <div
-              key={i}
-              style={{
-                ...base,
-                padding: 0,
-                textAlign: "left",
-                fontWeight: 800,
-                fontSize: 68 * escala,
-                lineHeight: 1.15,
-                marginBottom: 28 * escala,
-                opacity: s,
-                translate: interpolate(s, [0, 1], ["-120px 0px", "0px 0px"]),
-              }}
-            >
-              <span style={{ color: acento }}>{i + 1}. </span>
-              <TextoAcento texto={item} acento={acento} />
-              <Sequence from={i * paso} durationInFrames={fps} layout="none">
-                <Efecto sfx={escena.sfx ?? "click"} volumen={0.6} />
-              </Sequence>
-            </div>
-          );
-        })}
+        {items.map((item, i) => (
+          <Sequence key={i} from={i * paso} layout="none">
+            <Item texto={item} n={i + 1} k={k} sfx={escena.sfx} />
+          </Sequence>
+        ))}
       </AbsoluteFill>
     );
   }
@@ -101,11 +89,11 @@ export const EscenaAnimada: React.FC<{
         <Efecto sfx={escena.sfx ?? "ding"} volumen={0.5} />
         <div
           style={{
-            ...base,
-            fontWeight: 900,
-            fontSize: 240 * escala,
-            color: acento,
-            scale: interpolate(entrada, [0, 1], [0.5, 1]),
+            ...titular,
+            fontSize: 240 * k,
+            lineHeight: 1.1,
+            color: t.acento,
+            ...entrada,
           }}
         >
           {valor}
@@ -113,19 +101,11 @@ export const EscenaAnimada: React.FC<{
         {escena.detalle ? (
           <div
             style={{
-              ...base,
-              fontWeight: 800,
-              fontSize: 60 * escala,
-              lineHeight: 1.15,
-              opacity: interpolate(
-                frame,
-                [0.5 * fps, 0.9 * fps],
-                [0, 1],
-                clamp,
-              ),
+              ...secundario,
+              fontSize: 60 * escala * Math.min(1, t.escala * 1.1),
             }}
           >
-            <TextoAcento texto={escena.detalle} acento={acento} />
+            <TextoAcento texto={escena.detalle} />
           </div>
         ) : null}
       </AbsoluteFill>
@@ -135,37 +115,54 @@ export const EscenaAnimada: React.FC<{
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
       <Efecto sfx={escena.sfx ?? "whoosh"} volumen={0.6} />
-      <div
-        style={{
-          ...base,
-          fontWeight: 900,
-          fontSize: 100 * escala,
-          lineHeight: 1.05,
-          textTransform: "uppercase",
-          scale: interpolate(entrada, [0, 1], [0.7, 1]),
-          opacity: entrada,
-        }}
-      >
-        <TextoAcento texto={escena.texto} acento={acento} />
-      </div>
-      {escena.detalle ? (
+      <div style={{ padding: "0 80px" }}>
         <div
           style={{
-            ...base,
-            marginTop: 36,
-            fontWeight: 700,
-            fontSize: 52 * escala,
-            opacity: interpolate(
-              frame,
-              [0.4 * fps, 0.8 * fps],
-              [0, 0.9],
-              clamp,
-            ),
+            ...titular,
+            fontSize: 104 * k,
+            lineHeight: 1.08,
+            ...entrada,
           }}
         >
+          <TextoAcento texto={escena.texto} />
+        </div>
+      </div>
+      {escena.detalle ? (
+        <div style={{ ...secundario, marginTop: 40, fontSize: 50 * escala }}>
           {escena.detalle}
         </div>
       ) : null}
     </AbsoluteFill>
+  );
+};
+
+const Item: React.FC<{
+  texto: string;
+  n: number;
+  k: number;
+  sfx?: Escena["sfx"];
+}> = ({ texto, n, k, sfx }) => {
+  const t = useTema();
+  const entrada = useEntrada();
+  return (
+    <div
+      style={{
+        fontFamily: t.titulo,
+        fontWeight: t.peso,
+        color: t.tinta,
+        textTransform: t.mayus ? "uppercase" : "none",
+        fontSize: 68 * k,
+        lineHeight: 1.2,
+        marginBottom: 28 * k,
+        ...t.sombraTitulo(t),
+        ...entrada,
+        rotate: undefined,
+        transform: undefined,
+      }}
+    >
+      <Efecto sfx={sfx ?? "click"} volumen={0.6} />
+      <span style={{ color: t.acento }}>{n}. </span>
+      <TextoAcento texto={texto} />
+    </div>
   );
 };

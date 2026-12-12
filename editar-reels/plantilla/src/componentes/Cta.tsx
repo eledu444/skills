@@ -5,15 +5,13 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { fontFamily } from "../estilo";
+import { useTema } from "../contexto";
 import { Efecto } from "./Efecto";
 import { TextoAcento } from "./TextoAcento";
 
-// Llamada a la acción final: tarjeta que sube con un "ding".
-export const Cta: React.FC<{ texto: string; acento: string }> = ({
-  texto,
-  acento,
-}) => {
+// Llamada a la acción final: tarjeta con el estilo del tema que sube con un "ding".
+export const Cta: React.FC<{ texto: string }> = ({ texto }) => {
+  const t = useTema();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const sube = spring({ frame, fps, config: { damping: 13 } });
@@ -26,19 +24,17 @@ export const Cta: React.FC<{ texto: string; acento: string }> = ({
           marginLeft: 80,
           marginRight: 80,
           padding: "40px 56px",
-          borderRadius: 36,
-          backgroundColor: "white",
-          color: "#111",
-          fontFamily,
-          fontWeight: 900,
-          fontSize: 64,
+          fontFamily: t.titulo,
+          fontWeight: t.peso,
+          fontSize: 64 * t.escala,
           textAlign: "center",
-          lineHeight: 1.1,
-          boxShadow: `0 0 0 8px ${acento}, 0 20px 60px rgba(0,0,0,0.5)`,
+          lineHeight: 1.15,
+          boxShadow: "0 20px 60px rgba(0,0,0,0.35)",
+          ...t.tarjeta(t),
           translate: interpolate(sube, [0, 1], ["0px 400px", "0px 0px"]),
         }}
       >
-        <TextoAcento texto={texto} acento={acento} />
+        <TextoAcento texto={texto} sobreVideo={t.acentoEstilo === "caja"} />
       </div>
     </AbsoluteFill>
   );

@@ -2,23 +2,24 @@ import {
   AbsoluteFill,
   interpolate,
   Sequence,
-  spring,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { clamp, contorno, fontFamily } from "../estilo";
+import { useTema } from "../contexto";
+import { clamp, contorno } from "../estilo";
+import { useEntrada } from "./animar";
 import { Efecto } from "./Efecto";
 import { TextoAcento } from "./TextoAcento";
 
-// Titular del gancho: primeros ~2.6 s, arriba, con pop y sonido.
-export const Gancho: React.FC<{
-  texto: string;
-  acento: string;
-  arriba?: number;
-}> = ({ texto, acento, arriba = 220 }) => {
+// Titular del gancho sobre video: primeros ~2.6 s, arriba, con la animación del tema.
+export const Gancho: React.FC<{ texto: string; arriba?: number }> = ({
+  texto,
+  arriba = 220,
+}) => {
+  const t = useTema();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const entrada = spring({ frame, fps, config: { damping: 11, mass: 0.6 } });
+  const entrada = useEntrada();
   return (
     <AbsoluteFill style={{ alignItems: "center" }}>
       <Sequence durationInFrames={fps}>
@@ -30,19 +31,26 @@ export const Gancho: React.FC<{
           top: arriba,
           left: 80,
           right: 80,
-          textAlign: "center",
-          fontFamily,
-          fontWeight: 900,
-          fontSize: 96,
-          lineHeight: 1.05,
-          color: "white",
-          textTransform: "uppercase",
-          textShadow: contorno,
-          scale: interpolate(entrada, [0, 1], [0.6, 1]),
           opacity: interpolate(frame, [2.2 * fps, 2.6 * fps], [1, 0], clamp),
         }}
       >
-        <TextoAcento texto={texto} acento={acento} />
+        <div
+          style={{
+            textAlign: "center",
+            fontFamily: t.titulo,
+            fontWeight: t.peso,
+            fontSize: 96 * t.escala,
+            lineHeight: 1.05,
+            color: "white",
+            textTransform: t.mayus ? "uppercase" : "none",
+            textShadow: contorno,
+            WebkitTextStroke: "3px black",
+            paintOrder: "stroke fill",
+            ...entrada,
+          }}
+        >
+          <TextoAcento texto={texto} sobreVideo />
+        </div>
       </div>
     </AbsoluteFill>
   );

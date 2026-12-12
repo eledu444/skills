@@ -3,10 +3,11 @@
   "video": null,
   "duracion": 0,
   "cortes": [],
+  "tema": "base",
   "gancho": "Tus seguidores *no compran* por esto",
   "cta": "Sígueme para *más*",
-  "acento": "#FFD400",
-  "fondo": "#0d0d12",
+  "acento": null,
+  "fondo": null,
   "subtitulos": [],
   "escenas": [
     {
