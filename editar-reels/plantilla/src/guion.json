@@ -1,0 +1,34 @@
+{
+  "estilo": "animado",
+  "video": null,
+  "duracion": 0,
+  "cortes": [],
+  "gancho": "Tus seguidores *no compran* por esto",
+  "cta": "Sígueme para *más*",
+  "acento": "#FFD400",
+  "fondo": "#0d0d12",
+  "subtitulos": [],
+  "escenas": [
+    {
+      "tipo": "titulo",
+      "texto": "No es tu *precio*",
+      "detalle": "Es que no confían todavía",
+      "duracion": 2.5
+    },
+    {
+      "tipo": "numero",
+      "texto": "3",
+      "detalle": "cosas que generan *confianza*",
+      "duracion": 2.5
+    },
+    {
+      "tipo": "lista",
+      "texto": "Muestra *pruebas* | Enseña el *proceso* | Responde *objeciones*",
+      "detalle": "Haz esto:",
+      "duracion": 3.5
+    }
+  ],
+  "voz": null,
+  "musica": null,
+  "volumenMusica": 0.12
+}
