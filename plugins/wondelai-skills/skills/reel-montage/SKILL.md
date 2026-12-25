@@ -4,7 +4,7 @@ description: 'Assemble a set of short 16:9 clips into a vertical "N things" list
 license: MIT
 metadata:
   author: wondelai
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Reel Montage
@@ -28,7 +28,7 @@ Turn a folder of short clips (`01.mp4 … 09.mp4`) into a vertical list reel: a 
 **Key insights:**
 - Put clips in `public/clips/01.mp4…`; confirm all are 16:9 (check with `ffprobe`), note each clip's best window (start time) — ask the user or inspect frames
 - Supported: **3-12 items**. Per-clip duration ~1.3-2 s; total for 9 items ≈ 14-16 s + ~3.2 s ending (12 items ≈ 18-24 s + ending). For more than 12, split into two reels — the list no longer fits the safe zone
-- Speed and trim inside Remotion: `<OffthreadVideo src={staticFile("clips/03.mp4")} trimBefore={Math.round(2.4 * fps)} playbackRate={1.8} muted />` — no re-encoding, no extra package. `trimBefore` counts source frames and needs Remotion ≥ 4.0.319; on older projects the same prop is the deprecated `startFrom`
+- Speed and trim inside Remotion: `<OffthreadVideo src={staticFile("clips/03.mp4")} trimBefore={Math.round(2.4 * fps)} playbackRate={1.8} muted />` — no re-encoding, no extra package. `trimBefore` is counted in composition frames (seconds × the composition's `fps`, whatever the clip's own frame rate), is applied before `playbackRate`, and needs Remotion ≥ 4.0.319; on older projects the same prop is the deprecated `startFrom`
 - Store everything in one `items` array of `{ file, name, startSec, speed, durationSec }` so re-timing is a data edit
 
 See [references/montage-build.md](references/montage-build.md) when building the reel — layout coordinates, the list state logic, the particle field, the card glow, the tile-burst ending, voice-over and ducking, and the loudness pass.

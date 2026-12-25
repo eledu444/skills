@@ -41,7 +41,13 @@ Compute `durationInFrames` with `calculateMetadata` (or the same function in Roo
 The current index at a frame:
 
 ```ts
-const current = frame >= ENDING_START ? -1 : starts.findLastIndex((s) => frame >= s);
+// Reverse loop instead of Array.prototype.findLastIndex (ES2023), so it compiles with older `lib` settings.
+let current = -1;
+if (frame < ENDING_START) {
+  for (let i = starts.length - 1; i >= 0; i--) {
+    if (frame >= starts[i]) { current = i; break; }
+  }
+}
 ```
 
 Both the card and the list read `current`, so the cut and the list update land on the same frame.
@@ -132,7 +138,7 @@ Wrapping with `%` keeps particles flowing forever without state. Render as small
 </div>
 ```
 
-Better for performance and correctness: render every clip in its own `<Sequence from={starts[i]} durationInFrames={...}>` inside the card, so Remotion mounts only the active one and preloads the others. `trimBefore` is the number of source frames skipped before playback (Remotion ≥ 4.0.319; on older projects it is the deprecated `startFrom`). `OffthreadVideo` ships with `remotion` itself, so no extra package is needed. With `playbackRate`, verify the kept window in a still.
+Better for performance and correctness: render every clip in its own `<Sequence from={starts[i]} durationInFrames={...}>` inside the card, so Remotion mounts only the active one and preloads the others. `trimBefore` is the amount skipped at the start of the clip, counted in composition frames (seconds × the composition's `fps`, not the clip's own frame rate) and applied before `playbackRate` (Remotion ≥ 4.0.319; on older projects it is the deprecated `startFrom`). `OffthreadVideo` ships with `remotion` itself, so no extra package is needed. With `playbackRate`, verify the kept window in a still.
 
 The glow border pulses very subtly — enough to keep the frame alive between cuts.
 
