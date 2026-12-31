@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Renderiza el reel, normaliza el volumen a -14 LUFS y pasa la revisión.
-// Uso: node scripts/render.mjs [--comp Reel|Catalogo] [--salida out/reel.mp4] [--navegador /ruta/chrome]
+// Uso: node scripts/render.mjs [--comp Reel|Catalogo] [--salida out/reel.mp4] [--navegador /ruta/chrome] [--detallado]
+// Por defecto Remotion solo muestra errores; --detallado enseña todo el progreso.
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -28,6 +29,7 @@ const r = spawnSync(
     "render",
     comp,
     bruto,
+    ...(op.detallado ? [] : ["--log=error"]),
     ...(navegador ? [`--browser-executable=${navegador}`] : []),
   ],
   { cwd: RAIZ, stdio: "inherit" },
@@ -70,4 +72,7 @@ const rev = spawnSync(
   [path.join(RAIZ, "scripts", "revisar.mjs"), salida],
   { stdio: "inherit" },
 );
+spawnSync("node", [path.join(RAIZ, "scripts", "hoja.mjs"), salida], {
+  stdio: "inherit",
+});
 process.exit(rev.status ?? 0);

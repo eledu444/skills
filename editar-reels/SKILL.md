@@ -4,7 +4,7 @@ description: 'Edita Reels, TikToks y Shorts verticales con código (Remotion + F
 license: MIT
 metadata:
   author: eledu444
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Editar Reels
@@ -53,6 +53,8 @@ La frase, la intro, el CTA, los segundos y la lista de temas se cambian en `defa
 
 ## Flujo
 
+**Retomar sin releer todo.** En cada proyecto (`~/reels/<nombre>`) mantén un `resumen.md` corto: objetivo del reel, tema y estilo, qué está hecho, qué falta y las decisiones del usuario. Actualízalo al cerrar cada paso. Si la conversación se alarga, el usuario puede hacer `/clear` y pedir "lee resumen.md" para seguir donde iba.
+
 ### 0. Preparar un proyecto de trabajo (no editar la plantilla)
 
 ```bash
@@ -86,10 +88,12 @@ Requisitos: Node 20 o superior y `ffmpeg`/`ffprobe` en el PATH (o en las variabl
 ```bash
 node scripts/render.mjs          # renderiza, normaliza a -14 LUFS y ejecuta la revisión
 node scripts/revisar.mjs out/reel.mp4   # solo revisar
+node scripts/hoja.mjs out/reel.mp4      # 12 fotogramas en una imagen + 2 grandes
 ```
 
 - Si la revisión marca ❌, corrige `guion.json` y vuelve a renderizar. No entregues con fallos.
-- Después mira tú el resultado: extrae 4-6 fotogramas (`ffmpeg -ss T -i out/reel.mp4 -frames:v 1 f.png`) y comprueba que el texto no se corta, que no tapa la cara y que los subtítulos van sincronizados.
+- Después mira tú el resultado. `render.mjs` deja `out/reel-hoja.png` (12 fotogramas en una sola imagen) y `out/reel-detalle1.png` / `-detalle2.png`. Usa la hoja para composición, ritmo y cortes, y los de detalle para comprobar que el texto no se corta, que no tapa la cara y que los subtítulos se leen. Si algo se ve mal, extrae ese instante (`ffmpeg -ss T -i out/reel.mp4 -frames:v 1 f.png`). La sincronía de los subtítulos se comprueba contra la transcripción.
+- El render solo muestra errores, para no llenar la conversación de avisos. Para ver el progreso, añade `--detallado`.
 - Para ajustes finos, `npx remotion studio` abre la vista previa interactiva.
 
 ## Personalizar la marca
