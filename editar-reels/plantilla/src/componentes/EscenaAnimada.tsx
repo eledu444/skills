@@ -10,6 +10,7 @@ import { clamp } from "../estilo";
 import type { Escena } from "../tipos";
 import { useEntrada } from "./animar";
 import { Efecto } from "./Efecto";
+import { EscenaMapa } from "./EscenaMapa";
 import { TextoAcento } from "./TextoAcento";
 
 // Una escena de texto animado con el look del tema activo. Se usa a pantalla
@@ -39,6 +40,8 @@ export const EscenaAnimada: React.FC<{ escena: Escena; escala?: number }> = ({
     padding: "0 90px",
     opacity: interpolate(frame, [0.4 * fps, 0.8 * fps], [0, 0.9], clamp),
   };
+
+  if (escena.tipo === "mapa") return <EscenaMapa escena={escena} />;
 
   if (escena.tipo === "lista") {
     const items = escena.texto.split("|").map((s) => s.trim());

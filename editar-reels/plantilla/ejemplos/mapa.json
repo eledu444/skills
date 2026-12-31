@@ -1,0 +1,39 @@
+{
+  "estilo": "animado",
+  "video": null,
+  "duracion": 0,
+  "cortes": [],
+  "tema": "tinta",
+  "gancho": "Alaska costó *menos* de lo que crees",
+  "cta": "Sígueme para *más*",
+  "acento": null,
+  "fondo": null,
+  "subtitulos": [],
+  "escenas": [
+    {
+      "tipo": "mapa",
+      "texto": "1867: cambia de *dueño*",
+      "lugares": [
+        { "nombre": "San Petersburgo", "lon": 30.3, "lat": 59.93 },
+        { "nombre": "Sitka", "lon": -135.33, "lat": 57.05 }
+      ],
+      "paises": ["Russia"],
+      "duracion": 4
+    },
+    {
+      "tipo": "mapa",
+      "texto": "La compra *Estados Unidos*",
+      "lugares": [
+        { "nombre": "Washington", "lon": -77.04, "lat": 38.9 },
+        { "nombre": "Sitka", "lon": -135.33, "lat": 57.05 }
+      ],
+      "paises": ["United States of America"],
+      "cifra": "7,2",
+      "detalle": "millones de dólares",
+      "duracion": 4
+    }
+  ],
+  "voz": null,
+  "musica": null,
+  "volumenMusica": 0.12
+}

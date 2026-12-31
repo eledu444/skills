@@ -4,7 +4,7 @@ description: 'Edita Reels, TikToks y Shorts verticales con código (Remotion + F
 license: MIT
 metadata:
   author: eledu444
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Editar Reels
@@ -79,7 +79,9 @@ Requisitos: Node 20 o superior y `ffmpeg`/`ffprobe` en el PATH (o en las variabl
 ### 2. Desde cero (`animado`)
 
 1. Con la idea del usuario ("hazme un reel sobre por qué tus seguidores no te compran"), escribe un guion que siga [references/reglas-reel.md](references/reglas-reel.md): gancho, 3-6 escenas de 2-4 s y CTA.
-2. Pásalo a `escenas` en `src/guion.json`. Tipos: `titulo` (titular y `detalle`), `lista` (elementos separados por `|`) y `numero` (cuenta hasta la cifra). Usa cifras reales o del usuario, nunca inventadas.
+2. Pásalo a `escenas` en `src/guion.json`. Tipos: `titulo` (titular y `detalle`), `lista` (elementos separados por `|`) `numero` (cuenta hasta la cifra) y `mapa`. Usa cifras reales o del usuario, nunca inventadas.
+
+   **Escena `mapa`** (mapa de papel con ruta, estilo explicativo; pensada para `animado`): `texto` es el titular; `lugares` es una lista de `{nombre, lon, lat}` que la ruta une en orden; `paises` resalta países por su nombre en inglés; `cifra` es un número que sube y `detalle` su unidad. Ejemplo completo en [plantilla/ejemplos/mapa.json](plantilla/ejemplos/mapa.json). Las fronteras son las actuales (Natural Earth), así que en historias antiguas avisa de ello. Comprueba coordenadas, fechas y cifras antes de publicar.
 3. Voz opcional: el usuario graba la locución o la genera con un TTS. Ponla en `public/` y su nombre en `voz`. Ajusta la `duracion` de cada escena a lo que dura su frase.
 4. Música opcional: el archivo en `public/` y su nombre en `musica` (volumen 0,12 por defecto). Usa solo música con licencia.
 

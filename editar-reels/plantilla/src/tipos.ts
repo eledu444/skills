@@ -3,12 +3,17 @@ export type Estilo = "camara" | "split" | "animado";
 export type Sfx = "whoosh" | "pop" | "ding" | "click" | "ninguno";
 
 export type Subtitulo = { texto: string; inicio: number; fin: number }; // segundos
+export type Lugar = { nombre: string; lon: number; lat: number };
 export type Escena = {
-  tipo: "titulo" | "lista" | "numero";
+  tipo: "titulo" | "lista" | "numero" | "mapa";
   texto: string; // en "lista": elementos separados por "|"; en "numero": p. ej. "87%"
   detalle?: string;
   duracion: number; // segundos
   sfx?: Sfx;
+  // Solo en "mapa":
+  lugares?: Lugar[]; // la ruta los une en este orden
+  paises?: string[]; // países a resaltar, con su nombre en inglés ("Spain")
+  cifra?: string; // número que sube sobre el mapa, p. ej. "7,2" o "54%"
 };
 
 export type Guion = {
